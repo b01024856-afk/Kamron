@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOTZONE | Futbol olami</title>
+<style>
+:root {
+  --bg: #080b12;
+  --card: #141c29;
+  --green: #b6ff3b;
+  --text: #f5f7fb;
+  --muted: #9aa7ba;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: inherit; text-decoration: none; }
+.container { width: 90%; max-width: 1150px; margin: auto; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+}
+.logo { font-size: 27px; font-weight: 900; }
+.logo span, .hero h1 span { color: var(--green); }
+nav { display: flex; gap: 20px; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--green); }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 35px;
+  border-radius: 25px;
+  background: radial-gradient(circle at 85% 40%, #315437, #101722 48%, #080b12);
+  border: 1px solid #293447;
+}
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  margin: 18px 0;
+  line-height: 1;
+}
+.hero p { color: #c2cad5; line-height: 1.8; max-width: 500px; }
+.ball {
+  position: absolute;
+  right: 10%;
+  top: 20%;
+  font-size: clamp(90px, 18vw, 190px);
+  animation: bounce 4s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-20px) rotate(15deg); }
+}
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--green);
+  color: #10160b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px #b6ff3b30; }
+
+section.content { padding: 38px 0 5px; }
+.section-title { font-size: 27px; margin-bottom: 8px; }
+.subtitle { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.filters { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.filter {
+  padding: 10px 15px;
+  border: 1px solid #293447;
+  background: var(--card);
+  color: white;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.filter.active, .filter:hover { background: var(--green); color: #10160b; }
+
+.matches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.match {
+  background: linear-gradient(145deg, #182333, #101620);
+  border: 1px solid #293447;
+  border-radius: 18px;
+  padding: 20px;
+  transition: transform .25s, border-color .25s;
+}
+.match:hover { transform: translateY(-6px) rotateX(3deg); border-color: var(--green); }
+.league { color: var(--green); font-size: 12px; font-weight: bold; }
+.teams {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  margin: 25px 0;
+}
+.team { font-size: 14px; font-weight: bold; }
+.crest { font-size: 35px; margin-bottom: 10px; }
+.score { font-size: 23px; font-weight: 900; }
+.match-footer {
+  border-top: 1px solid #293447;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 18px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid #293447;
+  border-radius: 18px;
+  padding: 22px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 13px 7px; border-bottom: 1px solid #293447; }
+th { color: var(--muted); }
+.points { color: var(--green); font-weight: bold; }
+.news { padding: 14px 0; border-bottom: 1px solid #293447; }
+.news:last-child { border: 0; }
+.news h3 { font-size: 16px; margin: 7px 0; }
+.news p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+form { display: flex; gap: 10px; margin-top: 20px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #293447;
+  background: #080b12;
+  color: white;
+}
+form .btn { margin: 0; }
+footer {
+  margin-top: 40px;
+  padding: 25px 0;
+  border-top: 1px solid #293447;
+  color: var(--muted);
+  font-size: 13px;
+}
+#message { color: var(--green); margin-top: 12px; }
+
+@media(max-width: 800px) {
+  .matches { grid-template-columns: repeat(2, 1fr); }
+  .columns { grid-template-columns: 1fr; }
+}
+@media(max-width: 550px) {
+  header { flex-wrap: wrap; }
+  nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .hero { padding: 35px 22px; }
+  .ball { right: 5%; top: 10%; opacity: .35; }
+  .hero h1 { font-size: 47px; }
+  .matches { grid-template-columns: 1fr; }
+  .panel { padding: 13px; overflow-x: auto; }
+  form { flex-direction: column; }
+  form .btn { margin-top: 5px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="container">
+  <a class="logo" href="#"><span>FOOT</span>ZONE.</a>
+  <nav>
+    <a href="#matches">O‘yinlar</a>
+    <a href="#table">Jadval</a>
+    <a href="#news">Yangiliklar</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="ball">⚽</div>
+    <p style="color:var(--green);font-weight:bold">FUTBOL OLAMIGA XUSH KELIBSAN!</p>
+    <h1>O‘YINNI<br><span>HIS QIL.</span></h1>
+    <p>Sevimli klublaring, futbol yangiliklari va qiziqarli uchrashuvlar — barchasi bir joyda!</p>
+    <a class="btn" href="#matches">⚡ O‘yinlarni ko‘rish</a>
+  </div>
+
+  <section class="content" id="matches">
+    <h2 class="section-title">⚽ Uchrashuvlar</h2>
+    <p class="subtitle">Saytni sinash uchun namunaviy uchrashuvlar.</p>
+    <div class="filters">
+      <button class="filter active" data-filter="all">Barchasi</button>
+      <button class="filter" data-filter="today">Bugun</button>
+      <button class="filter" data-filter="upcoming">Keyingi</button>
+    </div>
+
+    <div class="matches">
+      <article class="match" data-day="today">
+        <span class="league">🇪🇸 LA LIGA</span>
+        <div class="teams">
+          <div class="team"><div class="crest">👑</div>Real Madrid</div>
+          <div class="score">2:1</div>
+          <div class="team"><div class="crest">🔵🔴</div>Barcelona</div>
+        </div>
+        <div class="match-footer">El Clásico · Namuna</div>
+      </article>
+      <article class="match" data-day="upcoming">
+        <span class="league">🏴 PREMIER LEAGUE</span>
+        <div class="teams">
+          <div class="team"><div class="crest">🔴</div>Arsenal</div>
+          <div class="score">VS</div>
+          <div class="team"><div class="crest">🔵</div>Man City</div>
+        </div>
+        <div class="match-footer">Top uchrashuv · Namuna</div>
+      </article>
+      <article class="match" data-day="upcoming">
+        <span class="league">🇮🇹 SERIE A</span>
+        <div class="teams">
+          <div class="team"><div class="crest">⚫🔵</div>Inter</div>
+          <div class="score">VS</div>
+          <div class="team"><div class="crest">🔴⚫</div>AC Milan</div>
+        </div>
+        <div class="match-footer">Milan derbisi · Namuna</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="content columns">
+    <div class="panel" id="table">
+      <h2 class="section-title">🏆 Turnir jadvali</h2>
+      <p class="subtitle">Demo natijalar, haqiqiy jadval emas.</p>
+      <table>
+        <thead><tr><th>#</th><th>Klub</th><th>O‘</th><th>MAG</th></tr></thead>
+        <tbody>
+          <tr><td class="points">1</td><td>👑 Real Madrid</td><td>10</td><td>25</td></tr>
+          <tr><td class="points">2</td><td>🔵🔴 Barcelona</td><td>10</td><td>23</td></tr>
+          <tr><td class="points">3</td><td>🔴 Arsenal</td><td>10</td><td>22</td></tr>
+          <tr><td class="points">4</td><td>🔵 Man City</td><td>10</td><td>20</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel" id="news">
+      <h2 class="section-title">📰 Futbol yangiliklari</h2>
+      <article class="news">
+        <span class="league">TURNIRLAR</span>
+        <h3>Yangi mavsumga tayyorgarlik</h3>
+        <p>Klublar tarkib va yangi rejalar ustida ishlamoqda.</p>
+      </article>
+      <article class="news">
+        <span class="league">TAKTIKA</span>
+        <h3>Jamoaviy o‘yin muhim</h3>
+        <p>Tezkor paslar va himoyadagi tartib g‘alabaga yordam beradi.</p>
+      </article>
+      <article class="news">
+        <span class="league">ISTE’DODLAR</span>
+        <h3>Yosh futbolchilar</h3>
+        <p>Yosh iqtidorlar futbol muxlislarining diqqat markazida.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="content panel">
+    <h2 class="section-title">📩 Yangiliklarga obuna</h2>
+    <p class="subtitle">Demo forma — ma’lumot serverga yuborilmaydi.</p>
+    <form id="subscribeForm">
+      <input id="email" type="email" placeholder="Email manzilingiz" required>
+      <button class="btn" type="submit">Obuna bo‘lish ↗</button>
+    </form>
+    <p id="message" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="container">
+  © 2026 FOOTZONE · Futbol muxlislari uchun ⚽
+</footer>
+
+<script>
+const filterButtons = document.querySelectorAll(".filter");
+const matches = document.querySelectorAll(".match");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+    matches.forEach(match => {
+      match.hidden = filter !== "all" && match.dataset.day !== filter;
+    });
+  });
+});
+
+document.getElementById("subscribeForm").addEventListener("submit", event => {
+  event.preventDefault();
+  document.getElementById("message").textContent =
+    "Rahmat! Demo forma muvaffaqiyatli ishladi. ⚽";
+  event.target.reset();
+});
+
+// Sichqoncha bilan yengil 3D effekt
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".match").forEach(card => {
+    card.addEventListener("mousemove", event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform =
+        `perspective(700px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+</script>
+</body>
+</html>
